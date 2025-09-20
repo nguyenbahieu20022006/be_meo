@@ -1,0 +1,1413 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gửi cho meomeo</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Quicksand:wght@400;600&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: "Quicksand", sans-serif;
+      }
+
+      body {
+        background: linear-gradient(
+          135deg,
+          #ff9a9e 0%,
+          #fad0c4 50%,
+          #fbc2eb 75%,
+          #a18cd1 100%
+        );
+        background-size: 400% 400%;
+        background-attachment: fixed;
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        overflow-x: hidden;
+        position: relative;
+        padding: 20px;
+        animation: gradientBG 15s ease infinite;
+      }
+
+      @keyframes gradientBG {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+
+      .container {
+        width: 100%;
+        max-width: 1200px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        z-index: 10;
+        position: relative;
+      }
+
+      .header {
+        text-align: center;
+        margin-bottom: 30px;
+        opacity: 0;
+        transform: translateY(-20px);
+        animation: fadeIn 1s ease forwards 0.5s;
+      }
+
+      @keyframes fadeIn {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .header h1 {
+        font-size: 3.5rem;
+        color: #ff6b6b;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        margin-bottom: 10px;
+        font-family: "Dancing Script", cursive;
+      }
+
+      .header p {
+        font-size: 1.2rem;
+        color: #5a5a5a;
+      }
+
+      .content-wrapper {
+        display: flex;
+        width: 100%;
+        background: rgba(255, 255, 255, 0.95);
+        border-radius: 25px;
+        overflow: hidden;
+        box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
+        margin-bottom: 40px;
+        opacity: 0;
+        transform: scale(0.9);
+        animation: scaleIn 1s ease forwards 1s;
+      }
+
+      @keyframes scaleIn {
+        to {
+          opacity: 1;
+          transform: scale(1);
+        }
+      }
+
+      .lover-section {
+        flex: 1;
+        padding: 40px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background: linear-gradient(
+          to bottom,
+          rgba(255, 235, 238, 0.9),
+          rgba(255, 200, 200, 0.9)
+        );
+        position: relative;
+        overflow: hidden;
+      }
+
+      .lover-section::before {
+        content: "";
+        position: absolute;
+        top: -50%;
+        left: -50%;
+        width: 200%;
+        height: 200%;
+        background: radial-gradient(
+          circle,
+          rgba(255, 255, 255, 0.4) 0%,
+          transparent 60%
+        );
+        opacity: 0.5;
+        transform: rotate(30deg);
+      }
+
+      .lover-image-container {
+        position: relative;
+        width: 250px;
+        height: 250px;
+        margin-bottom: 30px;
+        z-index: 2;
+      }
+
+      .lover-image {
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 8px solid #ff9a9e;
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+        transition: all 0.5s ease;
+      }
+
+      .lover-image-container:hover .lover-image {
+        transform: scale(1.05);
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+      }
+
+      .lover-section h2 {
+        color: #ff6b6b;
+        font-size: 2.2rem;
+        text-align: center;
+        margin-top: 20px;
+        font-family: "Dancing Script", cursive;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+      }
+
+      .heart-pulse {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: 100%;
+        height: 100%;
+        border-radius: 50%;
+        border: 2px solid #ff6b6b;
+        animation: pulse 2s infinite;
+        opacity: 0;
+        z-index: 1;
+      }
+
+      @keyframes pulse {
+        0% {
+          width: 100%;
+          height: 100%;
+          opacity: 0.7;
+        }
+        100% {
+          width: 130%;
+          height: 130%;
+          opacity: 0;
+        }
+      }
+
+      .password-section {
+        flex: 1;
+        padding: 50px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        background: rgba(255, 255, 255, 0.9);
+      }
+
+      .password-section h1 {
+        color: #ff6b6b;
+        margin-bottom: 40px;
+        font-size: 2.2rem;
+        text-align: center;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.1);
+        font-weight: 600;
+        line-height: 1.4;
+      }
+
+      .password-display {
+        width: 100%;
+        max-width: 400px;
+        height: 70px;
+        background: white;
+        border: 3px solid #ff9a9e;
+        border-radius: 15px;
+        margin-bottom: 30px;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 2.5rem;
+        letter-spacing: 10px;
+        padding-right: 15px;
+        color: #ff6b6b;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        transition: all 0.3s ease;
+      }
+
+      .password-display:focus-within {
+        border-color: #ff6b6b;
+        box-shadow: 0 10px 25px rgba(255, 107, 107, 0.2);
+        transform: translateY(-5px);
+      }
+
+      .numpad {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 15px;
+        width: 100%;
+        max-width: 400px;
+        margin-bottom: 20px;
+      }
+
+      .numpad-btn {
+        height: 80px;
+        border: none;
+        background: linear-gradient(to bottom, #ff9a9e, #ff6b6b);
+        color: white;
+        border-radius: 15px;
+        font-size: 2rem;
+        cursor: pointer;
+        transition: all 0.2s;
+        box-shadow: 0 6px 12px rgba(0, 0, 0, 0.15);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .numpad-btn::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          to bottom,
+          rgba(255, 255, 255, 0.2),
+          transparent
+        );
+        border-radius: 15px;
+        z-index: 1;
+      }
+
+      .numpad-btn span {
+        position: relative;
+        z-index: 2;
+      }
+
+      .numpad-btn:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.2);
+      }
+
+      .numpad-btn:active {
+        transform: translateY(0);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        background: linear-gradient(to bottom, #ff6b6b, #ff9a9e);
+      }
+
+      .action-buttons {
+        display: flex;
+        width: 100%;
+        max-width: 400px;
+        justify-content: space-between;
+        margin-top: 20px;
+      }
+
+      .submit-btn,
+      .clear-btn {
+        padding: 18px 35px;
+        border: none;
+        border-radius: 50px;
+        font-size: 1.2rem;
+        cursor: pointer;
+        transition: all 0.3s;
+        box-shadow: 0 8px 15px rgba(0, 0, 0, 0.15);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        font-weight: 600;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .submit-btn::before,
+      .clear-btn::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: linear-gradient(
+          to right,
+          rgba(255, 255, 255, 0.2),
+          transparent
+        );
+        border-radius: 50px;
+      }
+
+      .submit-btn {
+        background: linear-gradient(to right, #ff6b6b, #ff9a9e);
+        color: white;
+      }
+
+      .clear-btn {
+        background: linear-gradient(to right, #b0b0b0, #888888);
+        color: white;
+      }
+
+      .submit-btn:hover,
+      .clear-btn:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 12px 20px rgba(0, 0, 0, 0.2);
+      }
+
+      .submit-btn:active,
+      .clear-btn:active {
+        transform: translateY(0);
+        box-shadow: 0 5px 10px rgba(0, 0, 0, 0.1);
+      }
+
+      .envelope-container {
+        position: fixed;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) scale(0.8);
+        z-index: 100;
+        display: none;
+        width: 90%;
+        max-width: 900px;
+        perspective: 1500px;
+        opacity: 0;
+        transition: all 0.5s ease;
+      }
+
+      .envelope-container.active {
+        opacity: 1;
+        transform: translate(-50%, -50%) scale(1);
+      }
+
+      .envelope {
+        position: relative;
+        width: 100%;
+        height: 600px;
+        transform-style: preserve-3d;
+        transition: transform 1.2s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+      }
+
+      .envelope.open {
+        transform: rotateX(180deg);
+      }
+
+      .envelope-front,
+      .envelope-back {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        backface-visibility: hidden;
+        border-radius: 20px;
+        box-shadow: 0 25px 60px rgba(0, 0, 0, 0.4);
+      }
+
+      .envelope-front {
+        background: linear-gradient(to bottom, #ff9a9e, #ff6b6b);
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+        z-index: 2;
+        overflow: hidden;
+      }
+
+      .envelope-front::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect fill="rgba(255,255,255,0.1)" x="0" y="0" width="50" height="50"/><rect fill="rgba(255,255,255,0.1)" x="50" y="50" width="50" height="50"/></svg>');
+        background-size: 50px;
+        opacity: 0.3;
+      }
+
+      .envelope-back {
+        background: #fffaf0;
+        transform: rotateX(180deg);
+        padding: 50px;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .envelope-heart {
+        font-size: 100px;
+        color: white;
+        animation: heartbeat 1.5s infinite, float 3s ease-in-out infinite;
+        text-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+      }
+
+      @keyframes float {
+        0%,
+        100% {
+          transform: translateY(0);
+        }
+        50% {
+          transform: translateY(-15px);
+        }
+      }
+
+      .letter-content {
+        text-align: center;
+        padding: 40px;
+        max-width: 700px;
+        position: relative;
+        z-index: 5;
+        background: rgba(255, 250, 240, 0.95);
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+        transform: translateY(50px);
+        opacity: 0;
+        transition: all 0.8s ease 0.5s;
+        max-height: 400px;
+        overflow-y: auto;
+        scrollbar-width: thin;
+        scrollbar-color: #ff9a9e #fff0f5;
+      }
+
+      .letter-content::-webkit-scrollbar {
+        width: 8px;
+      }
+
+      .letter-content::-webkit-scrollbar-track {
+        background: #fff0f5;
+        border-radius: 10px;
+      }
+
+      .letter-content::-webkit-scrollbar-thumb {
+        background: linear-gradient(to bottom, #ff9a9e, #ff6b6b);
+        border-radius: 10px;
+      }
+
+      .letter-content::-webkit-scrollbar-thumb:hover {
+        background: linear-gradient(to bottom, #ff6b6b, #ff9a9e);
+      }
+
+      .envelope.open .letter-content {
+        transform: translateY(0);
+        opacity: 1;
+      }
+
+      .letter-content h2 {
+        font-family: "Dancing Script", cursive;
+        color: #ff6b6b;
+        margin-bottom: 30px;
+        font-size: 3.5rem;
+        text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.1);
+      }
+
+      .letter-content p {
+        font-family: "Dancing Script", cursive;
+        font-size: 2rem;
+        line-height: 1.6;
+        color: #5a5a5a;
+        margin-bottom: 25px;
+      }
+
+      .envelope-close {
+        position: absolute;
+        top: 20px;
+        right: 25px;
+        background: #ff6b6b;
+        color: white;
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        cursor: pointer;
+        font-weight: bold;
+        z-index: 101;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+        transition: all 0.3s ease;
+      }
+
+      .envelope-close:hover {
+        transform: rotate(90deg);
+        background: #ff4f4f;
+      }
+
+      .sticky-photo {
+        position: absolute;
+        width: 150px;
+        height: 150px;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        transform: rotate(calc(var(--rotation) * 1deg));
+        transition: all 0.5s ease;
+        z-index: 20;
+        border: 10px solid white;
+        animation: float 4s ease-in-out infinite;
+        animation-delay: calc(var(--delay) * 0.5s);
+      }
+
+      .sticky-photo:hover {
+        transform: rotate(calc(var(--rotation) * 1deg)) scale(1.15);
+        z-index: 21;
+        box-shadow: 0 15px 35px rgba(0, 0, 0, 0.3);
+      }
+
+      .sticky-photo::before {
+        content: "";
+        position: absolute;
+        top: -20px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 40px;
+        height: 40px;
+        background: rgba(255, 255, 255, 0.9);
+        clip-path: polygon(50% 0%, 0% 100%, 100% 100%);
+        z-index: 2;
+      }
+
+      .sticky-photo img {
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+      }
+
+      .photo-1 {
+        top: 5%;
+        left: 5%;
+        --rotation: -5;
+        --delay: 1;
+      }
+
+      .photo-2 {
+        top: 5%;
+        right: 5%;
+        --rotation: 5;
+        --delay: 2;
+      }
+
+      .photo-3 {
+        bottom: 5%;
+        left: 5%;
+        --rotation: -7;
+        --delay: 3;
+      }
+
+      .photo-4 {
+        bottom: 5%;
+        right: 5%;
+        --rotation: 7;
+        --delay: 4;
+      }
+
+      .photo-5 {
+        top: 40%;
+        left: 2%;
+        --rotation: -3;
+        --delay: 5;
+      }
+
+      .photo-6 {
+        top: 40%;
+        right: 2%;
+        --rotation: 3;
+        --delay: 6;
+      }
+
+      .overlay {
+        display: none;
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.85);
+        z-index: 50;
+        opacity: 0;
+        transition: opacity 0.8s ease;
+      }
+
+      .overlay.active {
+        opacity: 1;
+      }
+
+      .hearts {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 5;
+      }
+
+      .heart {
+        position: absolute;
+        font-size: 24px;
+        color: #ff6b6b;
+        opacity: 0;
+        animation: fall 8s linear infinite;
+      }
+
+      @keyframes fall {
+        0% {
+          top: -10%;
+          opacity: 0.7;
+        }
+        100% {
+          top: 100%;
+          opacity: 0;
+        }
+      }
+
+      .footer {
+        text-align: center;
+        color: rgba(255, 255, 255, 0.8);
+        font-size: 0.9rem;
+        margin-top: 20px;
+        opacity: 0;
+        animation: fadeIn 1s ease forwards 3s;
+      }
+
+      /* Hiệu ứng mới */
+      .sparkle {
+        position: absolute;
+        width: 20px;
+        height: 20px;
+        background: rgba(255, 255, 255, 0.8);
+        border-radius: 50%;
+        pointer-events: none;
+        z-index: 15;
+        animation: sparkle 2s linear infinite;
+      }
+
+      @keyframes sparkle {
+        0% {
+          transform: scale(0) rotate(0deg);
+          opacity: 1;
+        }
+        100% {
+          transform: scale(1) rotate(360deg);
+          opacity: 0;
+        }
+      }
+
+      .floating-text {
+        position: absolute;
+        font-family: "Dancing Script", cursive;
+        color: #ff6b6b;
+        font-size: 1.5rem;
+        opacity: 0;
+        animation: floatText 10s linear infinite;
+        pointer-events: none;
+        z-index: 15;
+        text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+      }
+
+      @keyframes floatText {
+        0% {
+          top: 100%;
+          opacity: 0;
+        }
+        10% {
+          opacity: 0.8;
+        }
+        90% {
+          opacity: 0.8;
+        }
+        100% {
+          top: -10%;
+          opacity: 0;
+        }
+      }
+
+      .confetti {
+        position: absolute;
+        width: 15px;
+        height: 15px;
+        opacity: 0;
+        pointer-events: none;
+        z-index: 15;
+        animation: confettiFall 5s linear infinite;
+      }
+
+      @keyframes confettiFall {
+        0% {
+          top: -10%;
+          transform: rotate(0deg);
+          opacity: 1;
+        }
+        100% {
+          top: 100%;
+          transform: rotate(720deg);
+          opacity: 0;
+        }
+      }
+
+      .love-bubble {
+        position: absolute;
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: rgba(255, 107, 107, 0.3);
+        pointer-events: none;
+        z-index: 15;
+        animation: bubble 8s ease-in infinite;
+      }
+
+      @keyframes bubble {
+        0% {
+          transform: scale(0);
+          opacity: 0;
+        }
+        50% {
+          opacity: 0.5;
+        }
+        100% {
+          transform: scale(2);
+          opacity: 0;
+        }
+      }
+
+      .glow {
+        position: absolute;
+        width: 100%;
+        height: 100%;
+        border-radius: 20px;
+        box-shadow: 0 0 60px rgba(255, 107, 107, 0.5);
+        opacity: 0;
+        animation: glow 3s ease-in-out infinite alternate;
+        pointer-events: none;
+        z-index: 1;
+      }
+
+      @keyframes glow {
+        0% {
+          opacity: 0.3;
+        }
+        100% {
+          opacity: 0.7;
+        }
+      }
+
+      /* Responsive design */
+      @media (max-width: 1024px) {
+        .content-wrapper {
+          flex-direction: column;
+        }
+
+        .lover-section,
+        .password-section {
+          padding: 30px;
+        }
+
+        .lover-image-container {
+          width: 200px;
+          height: 200px;
+        }
+
+        .password-section h1 {
+          font-size: 1.8rem;
+        }
+
+        .envelope {
+          height: 500px;
+        }
+
+        .sticky-photo {
+          width: 120px;
+          height: 120px;
+        }
+
+        .letter-content {
+          max-height: 350px;
+        }
+      }
+
+      @media (max-width: 768px) {
+        .header h1 {
+          font-size: 2.5rem;
+        }
+
+        .lover-image-container {
+          width: 180px;
+          height: 180px;
+        }
+
+        .password-display {
+          height: 60px;
+          font-size: 2rem;
+          max-width: 350px;
+        }
+
+        .numpad {
+          max-width: 350px;
+          gap: 12px;
+        }
+
+        .numpad-btn {
+          height: 70px;
+          font-size: 1.8rem;
+        }
+
+        .submit-btn,
+        .clear-btn {
+          padding: 15px 25px;
+          font-size: 1.1rem;
+        }
+
+        .envelope {
+          height: 450px;
+        }
+
+        .envelope-back {
+          padding: 30px;
+        }
+
+        .letter-content {
+          padding: 25px;
+          max-height: 300px;
+        }
+
+        .letter-content h2 {
+          font-size: 2.8rem;
+        }
+
+        .letter-content p {
+          font-size: 1.6rem;
+        }
+
+        .sticky-photo {
+          width: 100px;
+          height: 100px;
+        }
+      }
+
+      @media (max-width: 600px) {
+        .header h1 {
+          font-size: 2.2rem;
+        }
+
+        .header p {
+          font-size: 1rem;
+        }
+
+        .lover-section h2 {
+          font-size: 1.8rem;
+        }
+
+        .password-section h1 {
+          font-size: 1.5rem;
+        }
+
+        .password-display {
+          height: 50px;
+          font-size: 1.8rem;
+          letter-spacing: 8px;
+          max-width: 300px;
+        }
+
+        .numpad {
+          max-width: 300px;
+          gap: 10px;
+        }
+
+        .numpad-btn {
+          height: 60px;
+          font-size: 1.5rem;
+        }
+
+        .action-buttons {
+          flex-direction: column;
+          gap: 15px;
+          align-items: center;
+        }
+
+        .submit-btn,
+        .clear-btn {
+          width: 100%;
+          max-width: 300px;
+        }
+
+        .envelope {
+          height: 500px;
+        }
+
+        .sticky-photo {
+          display: none;
+        }
+
+        .photo-1,
+        .photo-6 {
+          display: block;
+          width: 80px;
+          height: 80px;
+          top: auto;
+          bottom: 10px;
+        }
+
+        .photo-1 {
+          left: 10px;
+        }
+
+        .photo-6 {
+          right: 10px;
+        }
+
+        .letter-content {
+          max-height: 250px;
+        }
+      }
+
+      /* Custom scrollbar */
+      ::-webkit-scrollbar {
+        width: 10px;
+      }
+
+      ::-webkit-scrollbar-track {
+        background: rgba(255, 255, 255, 0.1);
+        border-radius: 10px;
+      }
+
+      ::-webkit-scrollbar-thumb {
+        background: linear-gradient(to bottom, #ff9a9e, #ff6b6b);
+        border-radius: 10px;
+      }
+
+      ::-webkit-scrollbar-thumb:hover {
+        background: linear-gradient(to bottom, #ff6b6b, #ff9a9e);
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="header">
+        <h1>Gửi meomeo</h1>
+        <p>Nhập mật khẩu đặc biệt để mở ra những điều bất ngờ</p>
+      </div>
+
+      <div class="content-wrapper">
+        <div class="lover-section">
+          <div class="lover-image-container">
+            <img
+              src="img/avt1.jpg"
+              alt="ảnh"
+              class="lover-image"
+            />
+            <div class="heart-pulse"></div>
+            <div class="heart-pulse" style="animation-delay: 0.7s"></div>
+            <div class="heart-pulse" style="animation-delay: 1.4s"></div>
+          </div>
+          <h2>meomeo</h2>
+        </div>
+
+        <div class="password-section">
+          <h1>Meo nhớ ngày chúng ta gặp nhau không đó?<br />Nhập vào đi ❤️</h1>
+
+          <div class="password-display" id="password-display"></div>
+
+          <div class="numpad">
+            <button class="numpad-btn" data-value="1"><span>1</span></button>
+            <button class="numpad-btn" data-value="2"><span>2</span></button>
+            <button class="numpad-btn" data-value="3"><span>3</span></button>
+            <button class="numpad-btn" data-value="4"><span>4</span></button>
+            <button class="numpad-btn" data-value="5"><span>5</span></button>
+            <button class="numpad-btn" data-value="6"><span>6</span></button>
+            <button class="numpad-btn" data-value="7"><span>7</span></button>
+            <button class="numpad-btn" data-value="8"><span>8</span></button>
+            <button class="numpad-btn" data-value="9"><span>9</span></button>
+            <button class="numpad-btn" data-value="0"><span>0</span></button>
+          </div>
+
+          <div class="action-buttons">
+            <button class="clear-btn" id="clear-btn">
+              <i class="fas fa-eraser"></i> Xóa
+            </button>
+            <button class="submit-btn" id="submit-btn">
+              <i class="fas fa-paper-plane"></i> Gửi
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer">
+        <p>Made with ❤️ for meomeo | © 2023</p>
+      </div>
+    </div>
+
+    <div class="overlay" id="overlay"></div>
+
+    <div class="envelope-container" id="envelope-container">
+      <div class="envelope" id="envelope">
+        <div class="envelope-front">
+          <div class="envelope-heart">❤️</div>
+          <div class="glow"></div>
+        </div>
+        <div class="envelope-back">
+          <div class="envelope-close" id="envelope-close">
+            <i class="fas fa-times"></i>
+          </div>
+
+          <div class="sticky-photo photo-1">
+            <img src="img/avt2.jpg" alt="Ảnh 1" />
+          </div>
+          <div class="sticky-photo photo-2">
+            <img src="img/avt3.jpg" alt="Ảnh 2" />
+          </div>
+          <div class="sticky-photo photo-3">
+            <img src="img/avt4.jpg" alt="Ảnh 3" />
+          </div>
+          <div class="sticky-photo photo-4">
+            <img src="img/avt5.jpg" alt="Ảnh 4" />
+          </div>
+          <div class="sticky-photo photo-5">
+            <img src="img/avt6.jpg" alt="Ảnh 5" />
+          </div>
+          <div class="sticky-photo photo-6">
+            <img src="img/avt7.jpg" alt="Ảnh 6" />
+          </div>
+
+          <div class="letter-content">
+            <h2>hé luu bạn cutee</h2>
+            <p>
+              Mình biết kiểu gì meo cũng sẽ đến được đây mà. Mình chỉ mún nói là
+              meo cutee lắm ó
+            </p>
+            <p>
+              Mong là sau này mình vẫn còn đc thấy sự dễ thương này của meo này
+              hí hí...
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="hearts" id="hearts"></div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const passwordDisplay = document.getElementById("password-display");
+        const numpadButtons = document.querySelectorAll(".numpad-btn");
+        const clearBtn = document.getElementById("clear-btn");
+        const submitBtn = document.getElementById("submit-btn");
+        const overlay = document.getElementById("overlay");
+        const heartsContainer = document.getElementById("hearts");
+        const envelopeContainer = document.getElementById("envelope-container");
+        const envelope = document.getElementById("envelope");
+        const envelopeClose = document.getElementById("envelope-close");
+        const envelopeFront = document.querySelector(".envelope-front");
+
+        let password = "";
+        const correctPassword = "1305";
+
+        // Thêm số vào mật khẩu
+        numpadButtons.forEach((button) => {
+          button.addEventListener("click", function () {
+            if (password.length < 4) {
+              password += this.getAttribute("data-value");
+              updatePasswordDisplay();
+
+              // Hiệu ứng nhấn nút
+              this.style.transform = "scale(0.95) translateY(-5px)";
+              this.style.boxShadow = "0 2px 4px rgba(0, 0, 0, 0.1)";
+              this.style.background =
+                "linear-gradient(to bottom, #ff6b6b, #ff9a9e)";
+
+              // Tạo hiệu ứng lấp lánh
+              createSparkle(this);
+
+              setTimeout(() => {
+                this.style.transform = "";
+                this.style.boxShadow = "0 6px 12px rgba(0, 0, 0, 0.15)";
+                this.style.background =
+                  "linear-gradient(to bottom, #ff9a9e, #ff6b6b)";
+              }, 100);
+            }
+          });
+        });
+
+        // Cập nhật hiển thị mật khẩu
+        function updatePasswordDisplay() {
+          passwordDisplay.textContent = "*".repeat(password.length);
+        }
+
+        // Xóa mật khẩu
+        clearBtn.addEventListener("click", function () {
+          password = "";
+          updatePasswordDisplay();
+
+          // Hiệu ứng nhấn nút
+          this.style.transform = "scale(0.95)";
+          this.style.boxShadow = "0 2px 4px rgba(0, 0, 0, 0.1)";
+
+          setTimeout(() => {
+            this.style.transform = "";
+            this.style.boxShadow = "0 8px 15px rgba(0, 0, 0, 0.15)";
+          }, 100);
+        });
+
+        // Tạo hiệu ứng lấp lánh
+        function createSparkle(element) {
+          const rect = element.getBoundingClientRect();
+          const sparkle = document.createElement("div");
+          sparkle.classList.add("sparkle");
+          sparkle.style.left = rect.left + rect.width / 2 + "px";
+          sparkle.style.top = rect.top + rect.height / 2 + "px";
+          document.body.appendChild(sparkle);
+
+          setTimeout(() => {
+            sparkle.remove();
+          }, 2000);
+        }
+
+        // Tạo trái tim rơi
+        function createFallingHearts() {
+          for (let i = 0; i < 50; i++) {
+            const heart = document.createElement("div");
+            heart.classList.add("heart");
+            heart.innerHTML = "❤";
+            heart.style.left = Math.random() * 100 + "vw";
+            heart.style.animationDuration = Math.random() * 6 + 4 + "s";
+            heart.style.animationDelay = Math.random() * 5 + "s";
+            heart.style.fontSize = Math.random() * 20 + 15 + "px";
+            heartsContainer.appendChild(heart);
+          }
+        }
+
+        // Tạo văn bản trôi nổi
+        function createFloatingTexts() {
+          const texts = [
+            "iuu meo",
+            "miss you",
+            "Thương thương",
+            "meomeo",
+            "❤️",
+            "ily",
+          ];
+
+          setInterval(() => {
+            const text = texts[Math.floor(Math.random() * texts.length)];
+            const floatingText = document.createElement("div");
+            floatingText.classList.add("floating-text");
+            floatingText.textContent = text;
+            floatingText.style.left = Math.random() * 80 + 10 + "vw";
+            floatingText.style.animationDuration =
+              Math.random() * 10 + 10 + "s";
+            document.body.appendChild(floatingText);
+
+            setTimeout(() => {
+              floatingText.remove();
+            }, 10000);
+          }, 3000);
+        }
+
+        // Tạo confetti
+        function createConfetti() {
+          const colors = [
+            "#ff6b6b",
+            "#ff9a9e",
+            "#a18cd1",
+            "#fbc2eb",
+            "#fad0c4",
+          ];
+
+          setInterval(() => {
+            const confetti = document.createElement("div");
+            confetti.classList.add("confetti");
+            confetti.style.backgroundColor =
+              colors[Math.floor(Math.random() * colors.length)];
+            confetti.style.left = Math.random() * 100 + "vw";
+            confetti.style.animationDuration = Math.random() * 5 + 3 + "s";
+            document.body.appendChild(confetti);
+
+            setTimeout(() => {
+              confetti.remove();
+            }, 5000);
+          }, 500);
+        }
+
+        // Tạo bong bóng tình yêu
+        function createLoveBubbles() {
+          setInterval(() => {
+            const bubble = document.createElement("div");
+            bubble.classList.add("love-bubble");
+            bubble.style.left = Math.random() * 100 + "vw";
+            document.body.appendChild(bubble);
+
+            setTimeout(() => {
+              bubble.remove();
+            }, 8000);
+          }, 1000);
+        }
+
+        // Hiệu ứng trái tim bắn ra
+        function shootHearts() {
+          for (let i = 0; i < 30; i++) {
+            const heart = document.createElement("div");
+            heart.classList.add("heart");
+            heart.innerHTML = "❤";
+            heart.style.fontSize = Math.random() * 25 + 15 + "px";
+
+            const startX = window.innerWidth / 2;
+            const startY = window.innerHeight / 2;
+
+            heart.style.left = startX + "px";
+            heart.style.top = startY + "px";
+
+            document.body.appendChild(heart);
+
+            const angle = Math.random() * Math.PI * 2;
+            const speed = 2 + Math.random() * 3;
+            const distance = 150 + Math.random() * 300;
+
+            const x = Math.cos(angle) * distance;
+            const y = Math.sin(angle) * distance;
+
+            heart.animate(
+              [
+                {
+                  transform: `translate(0, 0)`,
+                  opacity: 1,
+                },
+                {
+                  transform: `translate(${x}px, ${y}px)`,
+                  opacity: 0,
+                },
+              ],
+              {
+                duration: 1500 + Math.random() * 1000,
+                easing: "ease-out",
+              }
+            ).onfinish = () => {
+              heart.remove();
+            };
+          }
+        }
+
+        // Xử lý sự kiện nhấn nút
+        submitBtn.addEventListener("click", function () {
+          // Hiệu ứng nhấn nút
+          this.style.transform = "scale(0.95)";
+          this.style.boxShadow = "0 2px 4px rgba(0, 0, 0, 0.1)";
+
+          setTimeout(() => {
+            this.style.transform = "";
+            this.style.boxShadow = "0 8px 15px rgba(0, 0, 0, 0.15)";
+          }, 100);
+
+          if (password === correctPassword) {
+            // Hiệu ứng chuyển cảnh
+            document.querySelector(".content-wrapper").style.animation =
+              "fadeOut 1s ease forwards";
+
+            shootHearts();
+
+            setTimeout(function () {
+              overlay.style.display = "block";
+              setTimeout(() => {
+                overlay.classList.add("active");
+                envelopeContainer.style.display = "block";
+                setTimeout(() => {
+                  envelopeContainer.classList.add("active");
+                }, 100);
+              }, 100);
+            }, 800);
+          } else {
+            // Hiệu ứng lắc khi sai mật khẩu
+            passwordDisplay.animate(
+              [
+                { transform: "translateX(0)" },
+                { transform: "translateX(-10px)" },
+                { transform: "translateX(10px)" },
+                { transform: "translateX(-10px)" },
+                { transform: "translateX(10px)" },
+                { transform: "translateX(0)" },
+              ],
+              {
+                duration: 500,
+              }
+            );
+
+            passwordDisplay.style.borderColor = "#ff4f4f";
+            setTimeout(() => {
+              passwordDisplay.style.borderColor = "#ff9a9e";
+            }, 500);
+
+            password = "";
+            updatePasswordDisplay();
+          }
+        });
+
+        // Mở phong thư khi click
+        envelopeFront.addEventListener("click", function () {
+          envelope.classList.add("open");
+        });
+
+        // Đóng thư
+        envelopeClose.addEventListener("click", closeEnvelope);
+
+        // Đóng thư khi click ra ngoài
+        overlay.addEventListener("click", closeEnvelope);
+
+        function closeEnvelope() {
+          envelope.classList.remove("open");
+          envelopeContainer.classList.remove("active");
+          overlay.classList.remove("active");
+
+          setTimeout(() => {
+            envelopeContainer.style.display = "none";
+            overlay.style.display = "none";
+            document.querySelector(".content-wrapper").style.animation = "";
+            password = "";
+            updatePasswordDisplay();
+          }, 800);
+        }
+
+        // Khởi tạo các hiệu ứng
+        createFallingHearts();
+        createFloatingTexts();
+        createConfetti();
+        createLoveBubbles();
+
+        // Thêm hiệu ứng cho các phần tử khi scroll
+        function addScrollAnimations() {
+          const elements = document.querySelectorAll(
+            ".content-wrapper, .header, .footer"
+          );
+
+          elements.forEach((element) => {
+            element.style.opacity = "0";
+            element.style.transform = "translateY(20px)";
+            element.style.transition = "opacity 0.8s ease, transform 0.8s ease";
+          });
+
+          const observer = new IntersectionObserver(
+            (entries) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.style.opacity = "1";
+                  entry.target.style.transform = "translateY(0)";
+                }
+              });
+            },
+            { threshold: 0.1 }
+          );
+
+          elements.forEach((element) => {
+            observer.observe(element);
+          });
+        }
+
+        addScrollAnimations();
+      });
+    </script>
+  </body>
+</html>
